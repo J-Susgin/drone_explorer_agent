@@ -8,6 +8,7 @@ Claude's own files live in `.claude/` and `CLAUDE.md`. How these docs are writte
 | [design/architecture.md](design/architecture.md) | What are the parts and how does data flow between them? |
 | [design/interfaces.md](design/interfaces.md) | What are the Zenoh topics and WebSocket messages? |
 | [design/agent.md](design/agent.md) | How does the agent choose where to fly? |
+| [design/hmi-options/](design/hmi-options/README.md) | Where can the HMI backend run? Three options compared. |
 | [decisions/](decisions/README.md) | Why is it built this way? One file per decision. |
 | [features/](features/README.md) | What is planned, and on which branch? |
 | [guides/running.md](guides/running.md) | How do I build and run each part? |
