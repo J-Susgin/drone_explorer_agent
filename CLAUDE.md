@@ -27,6 +27,13 @@ Run `/catch-up` (see `.claude/skills/catch-up/`):
 2. Check the docs for coherence, gaps and problems.
 3. Report them and propose the thread scope. Wait for the user's agreement.
 
+### Security
+
+Security is on the roadmap: [docs/features/security.md](docs/features/security.md). Its strategy and audits will be defined on the branch `feature/cybersecurity`.
+
+- For now, do not run security audits.
+- Do not fix security issues in other threads.
+
 ### During and at the end of a thread
 
 Run `/thread-summary` after each decision and at the end. It updates `.claude/threads/<thread-name>/YYYY-MM-DD.md` and `.claude/STATUS.md`.

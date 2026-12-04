@@ -6,12 +6,11 @@ An accepted decision is never rewritten. A new decision replaces it.
 
 | # | Decision | Status |
 |---|----------|--------|
-| | *None written yet. Candidates, to confirm with the author:* | |
-| | Webots as the simulator | to write |
-| | Zenoh instead of MQTT | to write |
-| | Podman instead of docker compose | to write |
-| | LangGraph for the agent workflow | to write |
-| | BLIP-2 captions offline, MiniLM for the prior, CLIP for the posterior | to write |
-| | Move the drone by teleport, not by flight physics | to write |
-| | A fixed 11-pose graph for space | to write |
-| | Tailscale to reach the gateway | to write |
+| [0001](0001-zenoh-instead-of-mqtt.md) | Zenoh instead of MQTT | accepted |
+| [0002](0002-podman-instead-of-docker-compose.md) | Podman instead of docker compose | accepted |
+| [0003](0003-webots-as-simulator.md) | Webots as the simulator | accepted |
+| [0004](0004-langgraph-for-agent-workflow.md) | LangGraph for the agent workflow | accepted |
+| [0005](0005-captions-and-similarity-models.md) | BLIP-2 captions offline, MiniLM prior, CLIP posterior | accepted |
+| [0006](0006-teleport-instead-of-flight-control.md) | Teleport the drone instead of flight control | accepted |
+| [0007](0007-fixed-pose-graph.md) | A fixed graph of 11 poses | accepted |
+| [0008](0008-tailscale-for-remote-access.md) | Tailscale for remote access to the gateway | accepted |
