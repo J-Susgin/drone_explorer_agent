@@ -1,10 +1,12 @@
-# Drone Explorer
+# Simulator
 
 Webots apartment world with a flying camera drone, controlled over Zenoh.
-Everything runs in Podman.
+Everything runs in Podman. Paths below start from `app/`.
+
+For the whole system, see the [root README](../../README.md) and [docs/](../../docs/).
 
 ```
-.
+app/
 ├── agent/   # agent code (Dockerfile + src/)
 └── sim/     # simulator
     ├── run_app.sh        # start the simulator
@@ -62,26 +64,29 @@ The simulator must be running. In a second terminal:
 ```bash
 cd sim
 ./run_testers.sh zenoh_sub_pose.py        # prints the drone pose
-./run_testers.sh zenoh_sub_camera.py      # camera, then open http://localhost:8081
+./run_testers.sh zenoh_sub_camera.py      # camera, in an OpenCV window (needs X)
 ./run_testers.sh zenoh_pub_move_cmd.py    # sends a move command
 ```
 
 Add `--build` before the script name to rebuild the tester image.
-Port 8081 is forwarded the same way as 6080.
 
-> `zenoh_sub_camera.py` needs special image forwarding when performing stream.
+> `zenoh_sub_camera.py` uses `cv2.imshow`, so it needs an X display on the host.
+> Over SSH without X forwarding, view the camera through the gateway and UI on `feature/hmi`.
 
 ## Zenoh topics
+
+Full payload details: [docs/zenoh-topics.md](../../docs/zenoh-topics.md).
+
 
 | Topic               | Direction  | Payload                                              |
 |---------------------|------------|------------------------------------------------------|
 | `drone/pose`        | sim -> you | JSON: `{"pose7d": [x, y, z, rx, ry, rz, angle]}`     |
-| `drone/camera/image`| sim -> you | Encoded camera frame (see `flying_camera_webots_io.py`) |
+| `drone/camera/image`| sim -> you | Base64 text of a 640x480 JPEG                        |
 | `drone/cmd/move`    | you -> sim | JSON: `{"pose": [x, y, z], "rot": [x, y, z, angle]}` |
 
 ## Logs
 
-- Webots and controller output: `sim/.log/stream.log` (or `gui.log`, `headless.log`)
+- Webots and controller output: `sim/.logs/stream.log` (or `gui.log`, `headless.log`)
 - Container output: `podman logs drone-sim`
 
 The controller prints `Zenoh session fully initialized` when it is ready.
@@ -91,9 +96,9 @@ The controller prints `Zenoh session fully initialized` when it is ready.
 | Problem                           | Fix                                                          |
 |-----------------------------------|--------------------------------------------------------------|
 | Browser shows a directory listing | Open `/vnc.html`, not `/`                                    |
-| Black screen in the browser       | Wait. Then check `.log/stream.log`                           |
+| Black screen in the browser       | Wait. Then check `.logs/stream.log`                          |
 | Port 6080 in use                  | `NOVNC_PORT=6081 ./run_app.sh stream`                        |
 | Tester sees nothing               | Is the sim running? Both must be on network `sil_net`        |
-| Camera tester shows no image      | Check `[DBG] frame bytes` in `.log/stream.log`. 0 = camera problem in the sim |
+| Camera tester shows no image      | Check `DISPLAY` on the host, then `.logs/stream.log` for `[WARN] capture_and_encode failed` |
 | Code change has no effect         | Rebuild: `./run_app.sh --build <mode>`                       |
 | Slow simulation                   | Expected. Rendering is on CPU. Simplify the world.           |

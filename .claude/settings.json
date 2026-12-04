@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git fetch:*)",
+      "Bash(python3 -m py_compile:*)",
+      "Bash(pytest:*)",
+      "Bash(podman ps:*)",
+      "Bash(podman logs:*)",
+      "Bash(podman images:*)",
+      "Bash(podman network ls:*)",
+      "Bash(podman network exists:*)",
+      "Bash(podman image exists:*)"
+    ],
+    "ask": [
+      "Bash(podman build:*)",
+      "Bash(podman run:*)",
+      "Bash(podman rm:*)",
+      "Bash(./run_app.sh:*)",
+      "Bash(./run_testers.sh:*)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(podman system prune:*)",
+      "Bash(podman network rm:*)",
+      "Bash(rm -rf database:*)",
+      "Edit(/database/**)",
+      "Edit(/LICENCE.md)"
+    ]
+  }
+}
