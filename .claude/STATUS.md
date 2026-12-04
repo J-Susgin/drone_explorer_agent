@@ -13,6 +13,16 @@ Global summary of all threads, for Claude. Updated by `/thread-summary`. Newest 
 
 ## Threads
 
+### compare-hmi-deployment-options
+
+- Scope: one design doc per HMI backend option (server gateway, laptop Zenoh client, browser zenoh-ts), for comparison. No code; `feature/hmi` is built in the HMI thread.
+- State: docs written, waiting on the user's choice of option.
+- Key decisions:
+  - Docs drafted in project files `hmi/options/`, then copied to `docs/design/hmi-options/` with a PR.
+  - Same 10 sections in each doc, plus a README with a comparison table.
+- Open points: choose an option (then ADR 0009). To measure: JPEG frame size and link load; to check: liveliness in zenoh-ts, access control on remote-api sessions, scouting between peers and a router on `sil_net`.
+- Folder: [threads/compare-hmi-deployment-options](threads/compare-hmi-deployment-options/)
+
 ### setup-docs-and-claude-workflow
 
 - Scope: Claude Code setup (`CLAUDE.md`, `.claude/`) and project docs (`docs/`), on branch `setup/docs`. No code fixes.
