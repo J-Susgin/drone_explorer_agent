@@ -53,3 +53,5 @@ CATKIN_IGNORE
 # Logs & cache
 assets
 *.log
+# Claude Code personal settings
+.claude/settings.local.json
